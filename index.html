@@ -94,7 +94,7 @@ const vaultPanels=document.querySelectorAll('.vault-panel');
 function switchVaultTab(name){vaultTabs.forEach(tab=>{const active=tab.dataset.vaultTab===name;tab.classList.toggle('bg-white',active);tab.classList.toggle('dark:bg-neutral-800',active);tab.classList.toggle('text-neutral-900',active);tab.classList.toggle('dark:text-neutral-100',active);tab.classList.toggle('shadow-sm',active);tab.classList.toggle('text-neutral-500',!active);tab.classList.toggle('dark:text-neutral-400',!active);});vaultPanels.forEach(panel=>panel.classList.toggle('hidden',panel.id!=='vault-panel-'+name));}
 window.switchVaultTab=switchVaultTab;
 vaultTabs.forEach(tab=>tab.addEventListener('click',()=>switchVaultTab(tab.dataset.vaultTab)));
-function extractFolderId(value){const raw=(value||'').trim();if(!raw)return '';const match=raw.match(/\\/folders\\/([a-zA-Z0-9_-]+)/)||raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);return match?match[1]:raw;}
+function extractFolderId(value){const raw=(value||'').trim();if(!raw)return '';const match=raw.match(/\/folders\/([a-zA-Z0-9_-]+)/)||raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);return match?match[1]:raw;}
 let savedFolder='',savedApiKey='';
 try{savedFolder=localStorage.getItem(STORAGE_FOLDER_KEY)||'';savedApiKey=localStorage.getItem(STORAGE_API_KEY)||'';}catch(_){}
 $('drive-folder-id').value=savedFolder;$('drive-api-key').value=savedApiKey;
